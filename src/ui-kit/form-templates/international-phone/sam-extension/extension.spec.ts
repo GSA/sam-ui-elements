@@ -25,6 +25,41 @@ describe("Sam extension", () => {
       component.label = "Extension";
     });
 
+    it("writes string values and resets null to the empty default without notifying changes", () => {
+      const onChange = vi.fn();
+      component.registerOnChange(onChange);
+
+      component.writeValue("1234");
+      expect(component.value).toBe("1234");
+      expect(component.inputValue).toBe("1234");
+
+      component.writeValue(null);
+      expect(component.value).toBe("");
+      expect(component.inputValue).toBe("");
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("reports string input changes and the empty default through the value accessor", () => {
+      const onChange = vi.fn();
+      component.registerOnChange(onChange);
+      component.ngOnInit();
+      expect(onChange).toHaveBeenLastCalledWith("");
+
+      component.inputChange({
+        currentTarget: { value: "1234" },
+      } as unknown as Event);
+      expect(component.value).toBe("1234");
+      expect(component.inputValue).toBe("1234");
+      expect(onChange).toHaveBeenLastCalledWith("1234");
+
+      component.inputChange({
+        currentTarget: { value: "" },
+      } as unknown as Event);
+      expect(component.value).toBe("");
+      expect(component.inputValue).toBe("");
+      expect(onChange).toHaveBeenLastCalledWith("");
+    });
+
     it("should validate country code less than 999", () => {
       const value = 5;
       const control = new FormControl();

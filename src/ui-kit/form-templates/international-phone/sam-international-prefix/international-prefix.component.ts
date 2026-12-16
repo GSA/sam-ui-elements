@@ -35,7 +35,10 @@ import { numberInputKeys } from "../number-input-keys";
   ],
   standalone: false,
 })
-export class SamInternationalPrefix extends SamFormControl implements OnInit {
+export class SamInternationalPrefix
+  extends SamFormControl<string>
+  implements OnInit
+{
   samFormService: SamFormService;
   cdr: ChangeDetectorRef;
 
