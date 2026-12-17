@@ -26,7 +26,7 @@ import { numberInputKeys } from "../number-input-keys";
   providers: [AccessorToken(SamExtension), ValidatorToken(SamExtension)],
   standalone: false,
 })
-export class SamExtension extends SamFormControl implements OnInit {
+export class SamExtension extends SamFormControl<string> implements OnInit {
   samFormService: SamFormService;
   cdr: ChangeDetectorRef;
 

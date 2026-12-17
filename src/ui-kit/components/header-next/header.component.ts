@@ -30,7 +30,7 @@ export class SamHeaderNextComponent {
   // When the mobile nav is active, and the close box isn't visible,
   // we know the user's viewport has been resized to be larger.
   // Let's make the page state consistent by deactivating the mobile nav.
-  @HostListener("window:resize", ["$event"])
+  @HostListener("window:resize")
   onBrowserResize() {
     if (
       this.mobileNavActive &&

@@ -136,7 +136,7 @@ describe("SamHeaderNextComponent", () => {
         "getBoundingClientRect"
       ).mockReturnValue({ width: 0 } as DOMRect);
 
-      component.onBrowserResize({} as Event);
+      window.dispatchEvent(new Event("resize"));
 
       expect(component.mobileNavActive).toBe(false);
     });
@@ -148,7 +148,7 @@ describe("SamHeaderNextComponent", () => {
         "getBoundingClientRect"
       ).mockReturnValue({ width: 40 } as DOMRect);
 
-      component.onBrowserResize({} as Event);
+      window.dispatchEvent(new Event("resize"));
 
       expect(component.mobileNavActive).toBe(true);
     });
@@ -160,7 +160,7 @@ describe("SamHeaderNextComponent", () => {
         "getBoundingClientRect"
       );
 
-      component.onBrowserResize({} as Event);
+      window.dispatchEvent(new Event("resize"));
 
       expect(getRectSpy).not.toHaveBeenCalled();
       expect(component.mobileNavActive).toBe(false);

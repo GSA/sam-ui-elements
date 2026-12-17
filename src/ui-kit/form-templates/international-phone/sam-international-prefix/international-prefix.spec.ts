@@ -25,6 +25,41 @@ describe("Sam International Prefix", () => {
       component.label = "Phone";
     });
 
+    it("writes string values and resets null to the country-code default without notifying changes", () => {
+      const onChange = vi.fn();
+      component.registerOnChange(onChange);
+
+      component.writeValue("44");
+      expect(component.value).toBe("44");
+      expect(component.inputValue).toBe("44");
+
+      component.writeValue(null);
+      expect(component.value).toBe("1");
+      expect(component.inputValue).toBe("1");
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("reports string input changes and the country-code default through the value accessor", () => {
+      const onChange = vi.fn();
+      component.registerOnChange(onChange);
+      component.ngOnInit();
+      expect(onChange).toHaveBeenLastCalledWith("1");
+
+      component.inputChange({
+        currentTarget: { value: "44" },
+      } as unknown as Event);
+      expect(component.value).toBe("44");
+      expect(component.inputValue).toBe("44");
+      expect(onChange).toHaveBeenLastCalledWith("44");
+
+      component.inputChange({
+        currentTarget: { value: "" },
+      } as unknown as Event);
+      expect(component.value).toBe("1");
+      expect(component.inputValue).toBe("1");
+      expect(onChange).toHaveBeenLastCalledWith("1");
+    });
+
     it("should validate country code less than 999", () => {
       const value = 5;
       const control = new FormControl();

@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [],
+    "paths": {
+      "@gsa-sam/sam-ui-elements/*": ["../*"],
+      "@angular/*": ["node_modules/@angular/*"],
+      "@fortawesome/*": ["node_modules/@fortawesome/*"],
+      "@gsa-sam/icons": ["node_modules/@gsa-sam/icons"],
+      "rxjs": ["node_modules/rxjs"]
+    }
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": false,
+    "typeCheckHostBindings": true
+  },
+  "files": ["raw-source-consumer.ts"],
+  "include": []
+}
