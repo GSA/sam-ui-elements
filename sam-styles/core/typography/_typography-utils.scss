@@ -45,22 +45,14 @@
   // If any of the values are set to `inherit`, we can't use the shorthand
   // so we fall back to passing in the individual properties.
   @if (
-    $font-size ==
-      inherit or
-      $font-weight ==
-      inherit or
-      $line-height ==
-      inherit or
-      $font-family ==
-      inherit or
-      $font-size ==
-      null or
-      $font-weight ==
-      null or
-      $line-height ==
-      null or
-      $font-family ==
-      null
+    $font-size == inherit or
+      $font-weight == inherit or
+      $line-height == inherit or
+      $font-family == inherit or
+      $font-size == null or
+      $font-weight == null or
+      $line-height == null or
+      $font-family == null
   ) {
     font-size: $font-size;
     font-weight: $font-weight;
