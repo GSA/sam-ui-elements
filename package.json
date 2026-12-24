@@ -72,6 +72,6 @@
     "github-release-notes": "^0.17.0",
     "prettier": "3.10.2",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.76.0"
   }
 }
